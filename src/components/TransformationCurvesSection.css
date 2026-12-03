@@ -1,0 +1,140 @@
+.curves {
+  background-color: var(--bg-home);
+  padding-block: var(--section-pad-y);
+}
+
+.curves__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.curves__heading {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  max-width: 18ch;
+  margin-bottom: 1.2rem;
+}
+
+.curves__subtext {
+  color: var(--body);
+  font-size: 1.04rem;
+  max-width: 50ch;
+  margin-bottom: 2rem;
+}
+
+.curves__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border-top: 1px solid var(--border-ivory);
+  padding-top: 1.45rem;
+}
+
+.curves__legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.curves__swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.curves__swatch--coral {
+  background-color: var(--accent-coral);
+}
+
+.curves__swatch--moss {
+  background-color: var(--surface-moss-dark);
+}
+
+.curves__legend-title {
+  font-size: 1.06rem;
+  margin-bottom: 0.2rem;
+}
+
+.curves__legend-desc {
+  font-size: 0.93rem;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.curves__card {
+  background-color: var(--bg-story);
+  border: 1.5px solid var(--border-ivory);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.35rem, 3vw, 2rem);
+}
+
+.curves__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.curves__card-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.curves__card-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--accent-yellow-soft);
+  border: 1px solid var(--border-ivory);
+  border-radius: var(--radius-pill);
+  padding: 0.22rem 0.7rem;
+}
+
+.curves__chart-wrap {
+  background-color: var(--surface-ivory);
+  border: 1px solid var(--border-ivory);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem;
+}
+
+.curves__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.curves__outcomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.curves__outcome-pill {
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(15, 28, 23, 0.14);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.curves__outcome-pill--coral {
+  background-color: var(--accent-coral-soft);
+}
+
+.curves__outcome-pill--matcha {
+  background-color: var(--accent-matcha);
+}
+
+@media (min-width: 960px) {
+  .curves__layout {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+}

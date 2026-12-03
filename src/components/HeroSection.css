@@ -1,0 +1,326 @@
+.hero {
+  position: relative;
+  background-color: var(--bg-home);
+  padding-top: clamp(6.75rem, 10.5vw, 8.5rem);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+  min-height: min(92svh, 860px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__bg-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.72;
+}
+
+.hero__bg-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(255, 252, 244, 0.94) 0%,
+    rgba(255, 252, 244, 0.82) 48%,
+    rgba(255, 252, 244, 0.35) 100%
+  );
+}
+
+.hero__bg-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  background: linear-gradient(to bottom, rgba(255, 252, 244, 0), var(--bg-story));
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero__copy {
+  max-width: 640px;
+}
+
+.hero__title {
+  font-size: clamp(2.55rem, 5.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.034em;
+  color: var(--ink);
+  margin-bottom: 1.4rem;
+}
+
+.hero__title-line {
+  display: block;
+}
+
+.hero__highlight {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__highlight::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0.08em;
+  height: 0.28em;
+  background-color: var(--accent-matcha);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.hero__subtext {
+  font-size: clamp(1.06rem, 1.45vw, 1.2rem);
+  line-height: 1.62;
+  color: var(--body-strong);
+  max-width: 48ch;
+  margin-bottom: 2.15rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.hero__stage {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__viz-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: rgba(255, 254, 251, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--border-ivory);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.25rem, 2.8vw, 1.75rem);
+  box-shadow: 0 20px 44px rgba(15, 28, 23, 0.08);
+}
+
+.hero__viz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-ivory);
+  margin-bottom: 1.35rem;
+}
+
+.hero__viz-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero__viz-logo-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background-color: var(--surface-moss-dark);
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero__viz-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero__viz-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hero__viz-switches {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-story);
+  border: 1px solid var(--border-ivory);
+}
+
+.hero__viz-switch {
+  border: 0;
+  background: transparent;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.hero__viz-switch.is-active {
+  background-color: var(--ink);
+  color: var(--on-dark);
+}
+
+.hero__bars-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.hero__bar-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.hero__bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.hero__bar-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hero__bar-marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero__bar-marker--down {
+  background-color: var(--accent-coral-soft);
+  color: var(--accent-coral-deep);
+}
+
+.hero__bar-marker--up {
+  background-color: var(--accent-matcha);
+  color: var(--ink);
+}
+
+.hero__bar-track {
+  position: relative;
+  height: 196px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-story);
+  border: 1px solid var(--border-ivory);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 8px;
+}
+
+.hero__bar-grid-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  pointer-events: none;
+  padding-inline: 10px;
+}
+
+.hero__bar-grid-lines span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  border-top: 1px dashed rgba(15, 28, 23, 0.12);
+}
+
+.hero__bar-fill {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  transform-origin: bottom center;
+  transition: transform 650ms var(--ease-out-expo);
+}
+
+.hero__bar-fill--manual {
+  background: linear-gradient(180deg, #f38878 0%, #e06150 100%);
+  transform: scaleY(0.26);
+}
+
+.hero__bar-fill--manual.is-high {
+  transform: scaleY(0.86);
+}
+
+.hero__bar-fill--capacity {
+  background: linear-gradient(180deg, #74b48f 0%, #24563f 100%);
+  transform: scaleY(0.88);
+}
+
+.hero__bar-fill--capacity.is-low {
+  transform: scaleY(0.24);
+}
+
+.hero__bar-caption {
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--body);
+  min-height: 2.3rem;
+}
+
+.hero__viz-footer {
+  margin-top: 1.05rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-ivory);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+@media (min-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1.12fr 0.88fr;
+  }
+
+  .hero__stage {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__bar-track {
+    height: 164px;
+  }
+}

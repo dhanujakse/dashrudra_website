@@ -1,0 +1,76 @@
+.team {
+  background-color: var(--bg-team);
+  border-bottom: 1px solid var(--border-sand);
+  padding-block: clamp(3.25rem, 5.5vw, 4.5rem);
+}
+
+.team__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.team__heading {
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  margin-bottom: 0.65rem;
+}
+
+.team__note {
+  color: var(--body);
+  font-size: 0.96rem;
+  max-width: 44ch;
+}
+
+.team__slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.5rem;
+}
+
+.team__slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.team__frame {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed var(--border-strong);
+  background-color: var(--surface-ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.team__frame-inner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-ivory);
+  background-color: var(--bg-story);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team__frame-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--accent-matcha-deep);
+}
+
+.team__slot-label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--body);
+}
+
+@media (min-width: 900px) {
+  .team__layout {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}

@@ -1,0 +1,220 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-home);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-home);
+  color: var(--body);
+  font-size: 1rem;
+  line-height: 1.62;
+  overflow-x: hidden;
+  caret-color: var(--ink);
+}
+
+::selection {
+  background: var(--accent-yellow);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-home);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8bfa8;
+  border-radius: 999px;
+  border: 2px solid var(--bg-home);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aa9f84;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: top var(--duration-fast) ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.09;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* Intentional Brand CTAs without casual arrows */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0.78rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  overflow: hidden;
+  transition:
+    transform var(--duration-fast) var(--ease-spring),
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--on-dark);
+  border-color: var(--ink);
+  box-shadow: 0 4px 14px rgba(15, 28, 23, 0.14);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-matcha-deep);
+  border-color: var(--accent-matcha-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(41, 92, 68, 0.22);
+}
+
+.btn-secondary {
+  background-color: var(--surface-ivory);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-matcha-soft);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.btn-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-matcha);
+  transition: transform 220ms var(--ease-spring), background-color 220ms ease;
+}
+
+.btn-primary:hover .btn-pulse-dot {
+  transform: scale(1.35);
+  background-color: var(--accent-yellow);
+}
+
+.btn-secondary-bar {
+  width: 14px;
+  height: 2px;
+  border-radius: 99px;
+  background-color: var(--accent-matcha-deep);
+  transition: width 220ms var(--ease-out-expo);
+}
+
+.btn-secondary:hover .btn-secondary-bar {
+  width: 22px;
+}
+
+.btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

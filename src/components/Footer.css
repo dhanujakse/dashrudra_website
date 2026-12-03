@@ -1,0 +1,120 @@
+.footer {
+  background-color: var(--bg-footer);
+  border-top: 1.5px solid var(--border-sand);
+  padding-block: clamp(3.25rem, 5.5vw, 4.5rem) 2.25rem;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-sand);
+}
+
+.footer__brand-col {
+  max-width: 34ch;
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  margin-bottom: 0.9rem;
+}
+
+.footer__logo-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--surface-moss-dark);
+  border: 1px solid rgba(15, 28, 23, 0.16);
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.footer__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.footer__wordmark {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.footer__desc {
+  color: var(--body);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.footer__heading {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+}
+
+.footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer__nav-btn {
+  background: transparent;
+  border: 0;
+  padding: 0.2rem 0;
+  min-height: 34px;
+  color: var(--body-strong);
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-align: left;
+  transition: color 160ms ease;
+}
+
+.footer__nav-btn:hover,
+.footer__link:hover {
+  color: var(--accent-matcha-deep);
+  text-decoration: underline;
+}
+
+.footer__link {
+  color: var(--body-strong);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.footer__placeholder {
+  color: var(--muted);
+  font-size: 0.89rem;
+}
+
+.footer__bottom {
+  padding-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 760px) {
+  .footer__grid {
+    grid-template-columns: 1.4fr 0.8fr 1.1fr;
+    gap: 3rem;
+  }
+}
