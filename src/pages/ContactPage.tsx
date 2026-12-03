@@ -43,7 +43,13 @@ export function ContactPage() {
               <div className="contact-page__detail-box">
                 <h2 className="contact-page__detail-title">Direct contact details</h2>
                 <p className="contact-page__detail-meta">
-                  {SITE_CONFIG.contact.verifiedEmail || SITE_CONFIG.contact.emailPlaceholder}
+                  {SITE_CONFIG.contact.verifiedEmail ? (
+                    <a href={`mailto:${SITE_CONFIG.contact.verifiedEmail}`}>
+                      {SITE_CONFIG.contact.verifiedEmail}
+                    </a>
+                  ) : (
+                    SITE_CONFIG.contact.emailPlaceholder
+                  )}
                 </p>
                 <p className="contact-page__detail-meta">
                   {SITE_CONFIG.contact.verifiedPhone || SITE_CONFIG.contact.phonePlaceholder}

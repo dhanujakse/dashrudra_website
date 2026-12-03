@@ -18,10 +18,10 @@ export const SITE_CONFIG = {
    * Empty strings render clean, honest placeholders.
    */
   contact: {
-    emailPlaceholder: 'Contact email — to be published',
+    emailPlaceholder: 'dashrudratechorg@gmail.com',
     phonePlaceholder: 'Direct line — to be published',
     locationPlaceholder: 'Serving small businesses',
-    verifiedEmail: '',
+    verifiedEmail: 'dashrudratechorg@gmail.com',
     verifiedPhone: '',
   },
   socialPlaceholders: [

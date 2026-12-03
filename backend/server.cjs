@@ -23,11 +23,15 @@ const transporter = nodemailer.createTransport({
 app.post('/api/send-email', async (req, res) => {
   const { name, email, mobile, institution, message } = req.body;
 
+  const smtpUser = process.env.EMAIL_USER || 'dashrudratechorg@gmail.com';
+  const ownerRecipient = process.env.EMAIL_TO || 'dashrudratechorg@gmail.com';
+
   try {
     // 1. Email sent TO YOU (The Owner) with form details
     const mailToOwner = {
-      from: process.env.EMAIL_USER,
-      to: process.env.EMAIL_USER,
+      from: smtpUser,
+      to: ownerRecipient,
+      replyTo: email,
       subject: `New Demo Request from ${name} (${institution})`,
       html: `
         <h3>New Demo Consultation Request</h3>

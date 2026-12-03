@@ -13,9 +13,12 @@ export interface ContactSubmissionResult {
   message: string;
 }
 
+const OWNER_EMAIL = import.meta.env.VITE_FORMSUBMIT_EMAIL?.trim() || 'dashrudratechorg@gmail.com';
+
 /**
- * Submits client enquiries to VITE_CONTACT_ENDPOINT if configured,
- * or to the Vercel serverless function at /api/send-email.
+ * Submits client enquiries to:
+ * 1) VITE_CONTACT_ENDPOINT or /api/send-email (Vercel serverless + nodemailer)
+ * 2) FormSubmit AJAX fallback routed to dashrudratechorg@gmail.com
  */
 export async function submitContactEnquiry(
   payload: ContactFormPayload
@@ -30,6 +33,7 @@ export async function submitContactEnquiry(
     .filter(Boolean)
     .join('\n\n');
 
+  // Channel 1: Vercel serverless / custom endpoint
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -46,31 +50,62 @@ export async function submitContactEnquiry(
       }),
     });
 
-    if (response.status === 404 || response.status === 405) {
+    if (response.ok) {
       return {
-        status: 'not-configured',
+        status: 'sent',
         message:
-          'Your enquiry passed validation, but the live email endpoint (/api/send-email) is not active in local preview mode. Copy your enquiry summary below or submit on the deployed Vercel site.',
+          'Thank you. Your enquiry has been sent to DashRudhra and our team will review your workflow details shortly.',
       };
     }
+  } catch {
+    // Fall through to FormSubmit AJAX delivery
+  }
 
-    if (!response.ok) {
+  // Channel 2: FormSubmit AJAX fallback to dashrudratechorg@gmail.com
+  try {
+    const fsResponse = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `New DashRudhra Enquiry — ${payload.fullName.trim()} (${payload.businessName.trim()})`,
+        _replyto: payload.email.trim(),
+        name: payload.fullName.trim(),
+        business: payload.businessName.trim(),
+        email: payload.email.trim(),
+        phone: payload.phone.trim() || 'Not provided',
+        businessDescription: payload.businessDescription.trim(),
+        automationGoal: payload.automationGoal.trim(),
+        message: payload.message.trim() || 'None',
+      }),
+    });
+
+    if (fsResponse.ok) {
+      const data = (await fsResponse.json().catch(() => null)) as
+        | { success?: boolean | string; message?: string }
+        | null;
+
+      if (!data || data.success === true || data.success === 'true') {
+        return {
+          status: 'sent',
+          message:
+            'Thank you. Your enquiry has been sent to DashRudhra and our team will review your workflow details shortly.',
+        };
+      }
+
       return {
         status: 'error',
-        message: `Delivery failed (HTTP ${response.status}). Please try again or copy your enquiry summary below.`,
+        message: `Email delivery requires one-time activation on ${OWNER_EMAIL} or Vercel SMTP credentials. You can also copy your enquiry summary below or email ${OWNER_EMAIL} directly.`,
       };
     }
-
-    return {
-      status: 'sent',
-      message:
-        'Thank you. Your enquiry has been received and our team will review your workflow details shortly.',
-    };
   } catch {
-    return {
-      status: 'error',
-      message:
-        'Unable to reach the submission server right now. Check your connection and try again.',
-    };
+    // Fall through to clear manual fallback
   }
+
+  return {
+    status: 'error',
+    message: `Could not reach the email delivery service right now. Please copy your enquiry summary below or send it directly to ${OWNER_EMAIL}.`,
+  };
 }
