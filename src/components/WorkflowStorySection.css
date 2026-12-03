@@ -63,6 +63,31 @@
   border-radius: var(--radius-xl);
 }
 
+.story-board__hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-inline: auto;
+  margin-bottom: 1.25rem;
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: #f3f9f1;
+  border: 1.5px solid var(--border-sage);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  width: fit-content;
+}
+
+.story-board__hub-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
 .story-board__connector {
   display: none;
   width: 100%;

@@ -4,31 +4,70 @@ export interface NavItem {
   route?: string;
 }
 
+export interface FounderProfile {
+  id: string;
+  name: string;
+  role: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  linkedinUrl: string;
+  photoSrc: string;
+  photoPosition: string;
+}
+
 export const SITE_CONFIG = {
   companyName: 'DashRudhra',
   tagline: 'Practical automation and software for small businesses.',
   copyrightYear: 2026,
-  /**
-   * Toggle to true once founder/team photographs and verified bios are ready,
-   * or leave true to show the restrained future-ready placeholder slots.
-   */
-  showTeamPlaceholders: true,
-  /**
-   * Populate verified contact details when available.
-   * Empty strings render clean, honest placeholders.
-   */
+  showTeamSection: true,
   contact: {
-    emailPlaceholder: 'dashrudratechorg@gmail.com',
-    phonePlaceholder: 'Direct line — to be published',
-    locationPlaceholder: 'Serving small businesses',
     verifiedEmail: 'dashrudratechorg@gmail.com',
-    verifiedPhone: '',
+    phones: [
+      {
+        label: 'Dhanuja K S E (CEO)',
+        display: '+91 89397 22569',
+        href: 'tel:+918939722569',
+      },
+      {
+        label: 'Siva Sanjay Muthu (CTO)',
+        display: '+91 74488 81750',
+        href: 'tel:+917448881750',
+      },
+    ],
+    locationNote: 'Serving small businesses',
   },
-  socialPlaceholders: [
-    { label: 'LinkedIn', href: '' },
-    { label: 'X / Twitter', href: '' },
-    { label: 'GitHub', href: '' },
+  socialLinks: [
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/dash-rudra-65611344b/',
+    },
+    {
+      label: 'X / Twitter',
+      href: '',
+    },
   ],
+  founders: [
+    {
+      id: 'dhanuja-kse',
+      name: 'Dhanuja K S E',
+      role: 'CEO',
+      phoneDisplay: '+91 89397 22569',
+      phoneHref: 'tel:+918939722569',
+      linkedinUrl: 'https://www.linkedin.com/in/dhanuja-kse/',
+      photoSrc: '/founders/dhanuja-kse.jpg',
+      photoPosition: 'center 16%',
+    },
+    {
+      id: 'siva-sanjay-muthu',
+      name: 'Siva Sanjay Muthu',
+      role: 'CTO',
+      phoneDisplay: '+91 74488 81750',
+      phoneHref: 'tel:+917448881750',
+      linkedinUrl: 'https://www.linkedin.com/in/siva-sanjay-muthu-t-823318304/',
+      photoSrc: '/founders/siva-sanjay-muthu.jpg',
+      photoPosition: 'center 18%',
+    },
+  ] as FounderProfile[],
   navItems: [
     { label: 'Home', id: 'home', route: '/' },
     { label: 'About', id: 'about' },

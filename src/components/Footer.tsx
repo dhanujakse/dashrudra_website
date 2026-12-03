@@ -1,10 +1,14 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Linkedin } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 import './Footer.css';
 
 export function Footer() {
   const location = useLocation();
   const navigate = useNavigate();
+
+  const linkedInItem = SITE_CONFIG.socialLinks.find((item) => item.label === 'LinkedIn');
+  const otherSocials = SITE_CONFIG.socialLinks.filter((item) => item.label !== 'LinkedIn');
 
   const handleLink = (id: string, route?: string) => {
     if (route === '/contact') {
@@ -37,21 +41,31 @@ export function Footer() {
             className="footer__brand"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
-            <span className="footer__logo-medallion">
-              <img
-                src="/logo.png"
-                alt="DashRudhra"
-                className="footer__logo"
-                width={26}
-                height={26}
-                draggable={false}
-              />
-            </span>
+            <img
+              src="/logo.png"
+              alt="DashRudhra"
+              className="footer__logo"
+              width={40}
+              height={40}
+              draggable={false}
+            />
             <span className="footer__wordmark">{SITE_CONFIG.companyName}</span>
           </Link>
           <p className="footer__desc">
             Practical AI and business automation built around real small-business operations.
           </p>
+
+          {linkedInItem?.href && (
+            <a
+              href={linkedInItem.href}
+              target="_blank"
+              rel="noreferrer"
+              className="footer__social-pill"
+            >
+              <Linkedin size={16} aria-hidden="true" />
+              <span>Follow DashRudhra on LinkedIn</span>
+            </a>
+          )}
         </div>
 
         <div className="footer__col">
@@ -74,33 +88,21 @@ export function Footer() {
         <div className="footer__col">
           <h3 className="footer__heading">Contact &amp; Channels</h3>
           <ul className="footer__list">
-            <li>
-              {SITE_CONFIG.contact.verifiedEmail ? (
-                <a href={`mailto:${SITE_CONFIG.contact.verifiedEmail}`} className="footer__link">
-                  {SITE_CONFIG.contact.verifiedEmail}
+            {SITE_CONFIG.contact.phones.map((phone) => (
+              <li key={phone.href}>
+                <a href={phone.href} className="footer__link">
+                  {phone.display} · {phone.label}
                 </a>
-              ) : (
-                <span className="footer__placeholder">{SITE_CONFIG.contact.emailPlaceholder}</span>
-              )}
-            </li>
+              </li>
+            ))}
             <li>
-              {SITE_CONFIG.contact.verifiedPhone ? (
-                <a href={`tel:${SITE_CONFIG.contact.verifiedPhone}`} className="footer__link">
-                  {SITE_CONFIG.contact.verifiedPhone}
-                </a>
-              ) : (
-                <span className="footer__placeholder">{SITE_CONFIG.contact.phonePlaceholder}</span>
-              )}
+              <a href={`mailto:${SITE_CONFIG.contact.verifiedEmail}`} className="footer__link">
+                {SITE_CONFIG.contact.verifiedEmail}
+              </a>
             </li>
-            {SITE_CONFIG.socialPlaceholders.map((social) => (
+            {otherSocials.map((social) => (
               <li key={social.label}>
-                {social.href ? (
-                  <a href={social.href} target="_blank" rel="noreferrer" className="footer__link">
-                    {social.label}
-                  </a>
-                ) : (
-                  <span className="footer__placeholder">{social.label} — coming soon</span>
-                )}
+                <span className="footer__placeholder">{social.label} — coming soon</span>
               </li>
             ))}
           </ul>

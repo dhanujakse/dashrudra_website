@@ -1,4 +1,4 @@
-﻿import nodemailer from 'nodemailer';
+import nodemailer from 'nodemailer';
 
 const DEFAULT_OWNER_EMAIL = 'dashrudratechorg@gmail.com';
 

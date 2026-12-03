@@ -60,17 +60,15 @@ export function ContactSection() {
 
           <div className="contact-band__direct">
             <p className="contact-band__direct-line">
-              {SITE_CONFIG.contact.verifiedEmail ? (
-                <a href={`mailto:${SITE_CONFIG.contact.verifiedEmail}`}>
-                  {SITE_CONFIG.contact.verifiedEmail}
-                </a>
-              ) : (
-                SITE_CONFIG.contact.emailPlaceholder
-              )}
+              <a href={`mailto:${SITE_CONFIG.contact.verifiedEmail}`}>
+                {SITE_CONFIG.contact.verifiedEmail}
+              </a>
             </p>
-            <p className="contact-band__direct-line">
-              {SITE_CONFIG.contact.verifiedPhone || SITE_CONFIG.contact.phonePlaceholder}
-            </p>
+            {SITE_CONFIG.contact.phones.map((phone) => (
+              <p key={phone.href} className="contact-band__direct-line">
+                <a href={phone.href}>{phone.display}</a> — {phone.label}
+              </p>
+            ))}
           </div>
         </div>
 

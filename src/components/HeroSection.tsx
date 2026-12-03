@@ -66,8 +66,8 @@ export function HeroSection() {
           .call(() => setPhase('manual'))
           .set('.hero__bar-fill--manual', { scaleY: 0.86 })
           .set('.hero__bar-fill--capacity', { scaleY: 0.24 })
-          .set('.hero__bar-marker--down', { y: -18, opacity: 0.45 })
-          .set('.hero__bar-marker--up', { y: 18, opacity: 0.45 })
+          .set('.hero__bar-marker--down', { y: -14, opacity: 0.55 })
+          .set('.hero__bar-marker--up', { y: 14, opacity: 0.55 })
           .to({}, { duration: 1.1 })
           .call(() => setPhase('automated'))
           .to(
@@ -89,7 +89,7 @@ export function HeroSection() {
           .to(
             '.hero__bar-marker--down',
             {
-              y: 14,
+              y: 10,
               opacity: 1,
               duration: 1.9,
             },
@@ -98,7 +98,7 @@ export function HeroSection() {
           .to(
             '.hero__bar-marker--up',
             {
-              y: -14,
+              y: -10,
               opacity: 1,
               duration: 1.9,
             },
@@ -173,18 +173,18 @@ export function HeroSection() {
         <div className="hero__stage">
           <div
             className="hero__viz-card"
-            aria-label="Synchronized comparison showing manual workload decreasing while time saved and business capacity increase"
+            aria-label="Synchronized comparison showing how DashRudhra reduces manual workload while increasing time saved and business capacity"
           >
             <div className="hero__viz-header">
               <div className="hero__viz-brand">
-                <span className="hero__viz-logo-box">
-                  <img
-                    src="/logo.png"
-                    alt="DashRudhra emblem"
-                    className="hero__viz-logo"
-                    draggable={false}
-                  />
-                </span>
+                <img
+                  src="/logo.png"
+                  alt="DashRudhra"
+                  className="hero__viz-logo"
+                  width={30}
+                  height={30}
+                  draggable={false}
+                />
                 <span className="hero__viz-title">Operational Balance</span>
               </div>
 
@@ -201,7 +201,7 @@ export function HeroSection() {
                   className={`hero__viz-switch ${phase === 'automated' ? 'is-active' : ''}`}
                   onClick={() => handlePhaseSelect('automated')}
                 >
-                  Automated
+                  With DashRudhra
                 </button>
               </div>
             </div>
@@ -241,6 +241,23 @@ export function HeroSection() {
                 </p>
               </div>
 
+              <div className="hero__catalyst" aria-label="Powered by DashRudhra">
+                <span className="hero__catalyst-line" aria-hidden="true" />
+                <div className="hero__catalyst-badge">
+                  <img
+                    src="/logo.png"
+                    alt=""
+                    className="hero__catalyst-logo"
+                    width={32}
+                    height={32}
+                    draggable={false}
+                  />
+                  <span className="hero__catalyst-name">DashRudhra</span>
+                  <span className="hero__catalyst-role">Automation</span>
+                </div>
+                <span className="hero__catalyst-line" aria-hidden="true" />
+              </div>
+
               <div className="hero__bar-column">
                 <div className="hero__bar-head">
                   <span className="hero__bar-name">Time saved &amp; capacity</span>
@@ -277,7 +294,7 @@ export function HeroSection() {
             </div>
 
             <div className="hero__viz-footer">
-              <span>Relative operational shift as workflows connect</span>
+              <span>Built by DashRudhra to turn daily manual friction into capacity</span>
             </div>
           </div>
         </div>

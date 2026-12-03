@@ -124,8 +124,8 @@ export function WorkflowStorySection() {
           <div className="story__headline-wrap">
             <h2 className="story__heading">From scattered tasks to one connected routine.</h2>
             <p className="story__subtext">
-              Scroll to watch how disconnected emails, documents, spreadsheets, and notifications
-              settle into a clear automated workflow your team can trust.
+              DashRudhra connects your intake, documents, tools, and follow-ups so everyday small
+              business busywork settles into a clear automated workflow.
             </p>
           </div>
 
@@ -142,12 +142,28 @@ export function WorkflowStorySection() {
               className={`story__pill ${organizedView ? 'is-active' : ''}`}
               onClick={() => setOrganizedView(true)}
             >
-              Connected workflow
+              Connected by DashRudhra
             </button>
           </div>
         </div>
 
         <div className={`story-board ${organizedView ? 'is-organized' : ''}`}>
+          <div className="story-board__hub">
+            <img
+              src="/logo.png"
+              alt="DashRudhra"
+              className="story-board__hub-logo"
+              width={26}
+              height={26}
+              draggable={false}
+            />
+            <span>
+              {organizedView
+                ? 'Orchestrated by DashRudhra Automation'
+                : 'Manual routines before DashRudhra connects them'}
+            </span>
+          </div>
+
           <svg
             className="story-board__connector"
             viewBox="0 0 1120 120"
@@ -157,7 +173,7 @@ export function WorkflowStorySection() {
             <path
               d="M 110 60 C 290 12, 430 108, 560 60 C 690 12, 830 108, 1010 60"
               fill="none"
-              stroke="var(--hairline-strong)"
+              stroke="var(--border-strong)"
               strokeWidth="2"
               strokeDasharray="6 8"
             />
@@ -175,10 +191,7 @@ export function WorkflowStorySection() {
             {SCATTERED_ITEMS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <article
-                  key={item.id}
-                  className={`story-card story-card--${item.tone}`}
-                >
+                <article key={item.id} className={`story-card story-card--${item.tone}`}>
                   <div className="story-card__top">
                     <span className="story-card__icon">
                       <Icon size={18} aria-hidden="true" />

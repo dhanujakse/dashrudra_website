@@ -1,76 +1,145 @@
 .team {
   background-color: var(--bg-team);
   border-bottom: 1px solid var(--border-sand);
-  padding-block: clamp(3.25rem, 5.5vw, 4.5rem);
+  padding-block: var(--section-pad-y);
 }
 
-.team__layout {
+.team__header {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.25rem;
-  align-items: center;
+  gap: 0.95rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .team__heading {
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  margin-bottom: 0.65rem;
+  font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+  max-width: 22ch;
 }
 
 .team__note {
   color: var(--body);
-  font-size: 0.96rem;
-  max-width: 44ch;
+  font-size: 1rem;
+  max-width: 48ch;
 }
 
-.team__slots {
+.team__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
 }
 
-.team__slot {
+.founder-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--surface-ivory);
+  border: 1.5px solid var(--border-sand);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(15, 28, 23, 0.05);
+  transition: transform 220ms var(--ease-spring), border-color 180ms ease;
+}
+
+.founder-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink);
+}
+
+.founder-card__photo-wrap {
+  aspect-ratio: 4 / 4.2;
+  background-color: var(--bg-story);
+  overflow: hidden;
+}
+
+.founder-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.founder-card:hover .founder-card__photo {
+  transform: scale(1.03);
+}
+
+.founder-card__body {
+  padding: 1.35rem 1.45rem;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  justify-content: space-between;
+  gap: 1.1rem;
 }
 
-.team__frame {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-lg);
-  border: 1.5px dashed var(--border-strong);
-  background-color: var(--surface-ivory);
+.founder-card__head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
-.team__frame-inner {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border-ivory);
+.founder-card__name {
+  font-size: 1.32rem;
+  color: var(--ink);
+}
+
+.founder-card__role {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--accent-matcha);
+  border: 1px solid rgba(15, 28, 23, 0.14);
+  padding: 0.24rem 0.7rem;
+  border-radius: var(--radius-pill);
+}
+
+.founder-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-ivory);
+}
+
+.founder-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-md);
   background-color: var(--bg-story);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid var(--border-ivory);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.team__frame-mark {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: var(--accent-matcha-deep);
+.founder-card__link:hover {
+  background-color: var(--accent-matcha-soft);
+  border-color: var(--accent-matcha-deep);
 }
 
-.team__slot-label {
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--body);
+@media (min-width: 640px) {
+  .founder-card {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .founder-card__photo-wrap {
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
 }
 
-@media (min-width: 900px) {
-  .team__layout {
-    grid-template-columns: 0.9fr 1.1fr;
+@media (min-width: 960px) {
+  .team__header {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: end;
+  }
+
+  .team__grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
