@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
         href: 'tel:+918939722569',
       },
       {
-        label: 'Siva Sanjay Muthu (CTO)',
+        label: 'Siva Sanjay Muthu T (CTO)',
         display: '+91 74488 81750',
         href: 'tel:+917448881750',
       },
@@ -59,7 +59,7 @@ export const SITE_CONFIG = {
     },
     {
       id: 'siva-sanjay-muthu',
-      name: 'Siva Sanjay Muthu',
+      name: 'Siva Sanjay Muthu T',
       role: 'CTO',
       phoneDisplay: '+91 74488 81750',
       phoneHref: 'tel:+917448881750',
